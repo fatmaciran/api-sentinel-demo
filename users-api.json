@@ -1,0 +1,88 @@
+{
+  "name": "Users API",
+  "version": "1.0.0",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/users",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 7,
+            "username": "ayse",
+            "email": "ayse@example.com",
+            "role": "admin"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 7,
+          "username": "ayse",
+          "email": "ayse@example.com",
+          "role": "admin",
+          "createdAt": "2025-03-01T08:00:00Z",
+          "website": "https://example.com/ayse"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/users",
+      "parameters": [
+        {
+          "name": "username",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "response": {
+        "status": 201,
+        "body": {
+          "id": 8
+        }
+      }
+    }
+  ]
+}

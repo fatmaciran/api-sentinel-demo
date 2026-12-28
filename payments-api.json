@@ -1,0 +1,87 @@
+{
+  "name": "Payments API",
+  "version": "1.0.0",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/payments",
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "in": "body",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "currency",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "response": {
+        "status": 201,
+        "body": {
+          "paymentId": "9b2f6c1e-3a4d-4e5f-8a7b-1c2d3e4f5a6b",
+          "status": "pending",
+          "amount": 49.99,
+          "currency": "TRY",
+          "createdAt": "2026-12-28T10:00:00Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/payments/{id}",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "body": {
+          "paymentId": "9b2f6c1e-3a4d-4e5f-8a7b-1c2d3e4f5a6b",
+          "status": "paid",
+          "amount": 49.99,
+          "currency": "TRY",
+          "paidAt": "2026-12-28T10:05:00Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/payments/{id}/refund",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "body": {
+          "refundId": "4c8d2e1f-7a6b-4c3d-9e8f-0a1b2c3d4e5f",
+          "status": "refunded"
+        }
+      }
+    }
+  ]
+}

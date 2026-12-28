@@ -1,0 +1,25 @@
+# Inventory API, version 1 (YAML). Same structure as the JSON examples.
+name: Inventory API
+version: 1.0.0
+endpoints:
+  - method: GET
+    path: /stock/{productId}
+    parameters:
+      - { name: productId, in: path, required: true, type: number }
+    response:
+      status: 200
+      body:
+        productId: 1
+        quantity: 42
+        warehouse: Istanbul
+        updatedAt: "2026-12-28T09:00:00Z"
+  - method: PUT
+    path: /stock/{productId}
+    parameters:
+      - { name: productId, in: path, required: true, type: number }
+      - { name: quantity, in: body, required: true, type: number }
+    response:
+      status: 200
+      body:
+        productId: 1
+        quantity: 40

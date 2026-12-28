@@ -2,6 +2,7 @@
 name: Inventory API
 version: 1.0.0
 endpoints:
+  - method: GET
     path: /stock/{productId}
     parameters:
       - { name: productId, in: path, required: true, type: number }

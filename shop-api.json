@@ -13,6 +13,7 @@
         "body": {
           "id": 101,
           "name": "Alice",
+          "email": "alice@example.com",
           "createdAt": "2024-01-15T09:30:00Z"
         }
       }
